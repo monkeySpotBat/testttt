@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Background -->
+  <rect x="0" y="0" width="512" height="512" rx="64" fill="#1E1E1E"/>
+  
+  <!-- Shield Outline -->
+  <path d="M256 86c-86.6 0-157 46-157 46v128c0 90 157 166 157 166s157-76 157-166V132s-70.4-46-157-46z" 
+        fill="none" stroke="#0078D7" stroke-width="24" stroke-linejoin="round"/>
+  
+  <!-- Lock Icon -->
+  <g fill="#0078D7">
+    <rect x="200" y="220" width="112" height="90" rx="8"/>
+    <path d="M236 220v-40c0-20 40-20 40 0v40" stroke="#0078D7" stroke-width="24" fill="none"/>
+  </g>
+  
+  <!-- Binary Code -->
+  <g fill="#F1F1F1" font-family="monospace" font-size="24">
+    <text x="220" y="280">1010</text>
+    <text x="220" y="305">0101</text>
+  </g>
+  
+  <!-- Network Lines -->
+  <g stroke="#2ECC71" stroke-width="3" fill="none">
+    <path d="M120 340c50-30 100-20 140 0 40 20 90 30 140 0" />
+    <path d="M120 380c50-30 100-20 140 0 40 20 90 30 140 0" />
+  </g>
+</svg>

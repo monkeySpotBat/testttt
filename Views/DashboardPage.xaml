@@ -1,0 +1,236 @@
+<Page x:Class="GeoMSpoofer.Views.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Dashboard"
+      Loaded="Page_Loaded">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Dashboard Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Dashboard" 
+                       Foreground="{StaticResource TextBrush}" 
+                       FontSize="24" 
+                       FontWeight="Bold"
+                       Margin="0,0,0,5"/>
+            <TextBlock Text="Your system overview and spoofing status" 
+                       Foreground="{StaticResource SecondaryTextBrush}" 
+                       FontSize="14"/>
+            <Separator Margin="0,10,0,0" Background="{StaticResource BorderBrush}"/>
+        </StackPanel>
+
+        <!-- Dashboard Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- System Information -->
+            <Border Grid.Column="0" 
+                    Background="{StaticResource SecondaryBackgroundBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Margin="0,0,10,0"
+                    Padding="15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="System Information" 
+                               Foreground="{StaticResource AccentBrush}" 
+                               FontSize="18" 
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,10"/>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Hardware Details" 
+                                       Foreground="{StaticResource TextBrush}" 
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,5"/>
+
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="CPU:" Foreground="{StaticResource SecondaryTextBrush}"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="CpuInfoTextBlock" Text="Loading..." Foreground="{StaticResource TextBrush}"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="RAM:" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,5,0,0"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="RamInfoTextBlock" Text="Loading..." Foreground="{StaticResource TextBrush}" Margin="0,5,0,0"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="HWID:" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,5,0,0"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="HwidTextBlock" Text="Loading..." Foreground="{StaticResource TextBrush}" Margin="0,5,0,0"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="MAC Address:" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,5,0,0"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="MacAddressTextBlock" Text="Loading..." Foreground="{StaticResource TextBrush}" Margin="0,5,0,0"/>
+
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="Machine ID:" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,5,0,0"/>
+                                <TextBlock Grid.Row="4" Grid.Column="1" x:Name="MachineIdTextBlock" Text="Loading..." Foreground="{StaticResource TextBrush}" Margin="0,5,0,0"/>
+                            </Grid>
+
+                            <TextBlock Text="Network Details" 
+                                       Foreground="{StaticResource TextBrush}" 
+                                       FontWeight="SemiBold"
+                                       Margin="0,10,0,5"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="IP Address:" Foreground="{StaticResource SecondaryTextBrush}"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="IpAddressTextBlock" Text="Loading..." Foreground="{StaticResource TextBrush}"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Hostname:" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,5,0,0"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="HostnameTextBlock" Text="Loading..." Foreground="{StaticResource TextBrush}" Margin="0,5,0,0"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Network Name:" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,5,0,0"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="NetworkNameTextBlock" Text="Loading..." Foreground="{StaticResource TextBrush}" Margin="0,5,0,0"/>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- Spoofing Status -->
+            <Border Grid.Column="1" 
+                    Background="{StaticResource SecondaryBackgroundBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Margin="10,0,0,0"
+                    Padding="15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Spoofing Status" 
+                               Foreground="{StaticResource AccentBrush}" 
+                               FontSize="18" 
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,10"/>
+
+                    <Border Grid.Row="1" 
+                            Background="{StaticResource BackgroundBrush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Padding="10"
+                            Margin="0,0,0,15">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel>
+                                <TextBlock Text="Global Spoofing Status" 
+                                           Foreground="{StaticResource TextBrush}" 
+                                           FontWeight="SemiBold"/>
+                                <TextBlock x:Name="GlobalStatusTextBlock" 
+                                           Text="Not active" 
+                                           Foreground="{StaticResource ErrorBrush}" 
+                                           Margin="0,3,0,0"/>
+                            </StackPanel>
+
+                            <Button Grid.Column="1" 
+                                    x:Name="GlobalToggleButton" 
+                                    Content="Activate" 
+                                    Style="{StaticResource ActionButtonStyle}"
+                                    Click="GlobalToggleButton_Click"
+                                    Width="100"/>
+                        </Grid>
+                    </Border>
+
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <StackPanel x:Name="SpoofStatusPanel">
+                                <!-- Status items will be added here programmatically -->
+                            </StackPanel>
+
+                            <Button Content="Go to Spoofing Page for Detailed Settings" 
+                                    Margin="0,15,0,0"
+                                    Style="{StaticResource ActionButtonStyle}"
+                                    Click="GoToSpoofingButton_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- License Info Section -->
+        <Border Grid.Row="2" 
+                Background="{StaticResource SecondaryBackgroundBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Margin="0,20,0,0"
+                Padding="15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="License Status" 
+                               Foreground="{StaticResource TextBrush}" 
+                               FontWeight="SemiBold"/>
+                    <TextBlock x:Name="LicenseStatusTextBlock" 
+                               Text="Active" 
+                               Foreground="{StaticResource SuccessBrush}" 
+                               Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="15,0,0,0">
+                    <TextBlock Text="License Expiration" 
+                               Foreground="{StaticResource TextBrush}" 
+                               FontWeight="SemiBold"/>
+                    <TextBlock x:Name="LicenseExpirationTextBlock" 
+                               Text="30 days remaining" 
+                               Foreground="{StaticResource AccentBrush}" 
+                               Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <Button Grid.Column="2" 
+                        Content="Refresh License Info" 
+                        Style="{StaticResource ActionButtonStyle}"
+                        Click="RefreshLicenseButton_Click"
+                        Width="150"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,226 @@
+<Page x:Class="GeoMSpoofer.Views.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Settings"
+      Loaded="Page_Loaded">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Settings Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Settings" 
+                       Foreground="{StaticResource TextBrush}" 
+                       FontSize="24" 
+                       FontWeight="Bold"
+                       Margin="0,0,0,5"/>
+            <TextBlock Text="Configure application settings and manage your account" 
+                       Foreground="{StaticResource SecondaryTextBrush}" 
+                       FontSize="14"/>
+            <Separator Margin="0,10,0,0" Background="{StaticResource BorderBrush}"/>
+        </StackPanel>
+
+        <!-- Settings Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Account Settings -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="15"
+                        Margin="0,0,0,15">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Account Settings" 
+                                   Foreground="{StaticResource AccentBrush}" 
+                                   FontSize="18" 
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,15"/>
+
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Grid.Column="0">
+                                <TextBlock Text="Email Address:" 
+                                           Foreground="{StaticResource SecondaryTextBrush}" 
+                                           Margin="0,0,0,5"/>
+                                <TextBlock x:Name="EmailTextBlock" 
+                                           Text="user@example.com" 
+                                           Foreground="{StaticResource TextBrush}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,15,0,0">
+                                <TextBlock Text="License Status:" 
+                                           Foreground="{StaticResource SecondaryTextBrush}" 
+                                           Margin="0,0,0,5"/>
+                                <TextBlock x:Name="LicenseStatusTextBlock" 
+                                           Text="Active" 
+                                           Foreground="{StaticResource SuccessBrush}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,15,0,0">
+                                <TextBlock Text="License Expiration:" 
+                                           Foreground="{StaticResource SecondaryTextBrush}" 
+                                           Margin="0,0,0,5"/>
+                                <TextBlock x:Name="LicenseExpirationTextBlock" 
+                                           Text="30 days remaining" 
+                                           Foreground="{StaticResource AccentBrush}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="0" Grid.Column="1" Grid.RowSpan="3" Margin="20,0,0,0">
+                                <Button Content="Change Password" 
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Click="ChangePasswordButton_Click"
+                                        Width="150"
+                                        Margin="0,0,0,10"/>
+                                
+                                <Button Content="Update License" 
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Click="UpdateLicenseButton_Click"
+                                        Width="150"
+                                        Margin="0,0,0,10"/>
+                                
+                                <Button Content="Logout" 
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Click="LogoutButton_Click"
+                                        Width="150"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Application Settings -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="15"
+                        Margin="0,0,0,15">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Application Settings" 
+                                   Foreground="{StaticResource AccentBrush}" 
+                                   FontSize="18" 
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,15"/>
+
+                        <StackPanel Grid.Row="1">
+                            <CheckBox x:Name="StartupCheckBox" 
+                                      Content="Start application on system startup" 
+                                      Foreground="{StaticResource TextBrush}"
+                                      Margin="0,0,0,10"
+                                      Checked="StartupCheckBox_CheckedChanged"
+                                      Unchecked="StartupCheckBox_CheckedChanged"/>
+                            
+                            <CheckBox x:Name="MinimizeToTrayCheckBox" 
+                                      Content="Minimize to system tray instead of taskbar" 
+                                      Foreground="{StaticResource TextBrush}"
+                                      Margin="0,0,0,10"
+                                      Checked="MinimizeToTrayCheckBox_CheckedChanged"
+                                      Unchecked="MinimizeToTrayCheckBox_CheckedChanged"/>
+                            
+                            <CheckBox x:Name="AutoSpoofOnStartupCheckBox" 
+                                      Content="Automatically activate spoofing on startup" 
+                                      Foreground="{StaticResource TextBrush}"
+                                      Margin="0,0,0,10"
+                                      Checked="AutoSpoofOnStartupCheckBox_CheckedChanged"
+                                      Unchecked="AutoSpoofOnStartupCheckBox_CheckedChanged"/>
+                            
+                            <CheckBox x:Name="StayLoggedInCheckBox" 
+                                      Content="Stay logged in between sessions" 
+                                      Foreground="{StaticResource TextBrush}"
+                                      Margin="0,0,0,15"
+                                      Checked="StayLoggedInCheckBox_CheckedChanged"
+                                      Unchecked="StayLoggedInCheckBox_CheckedChanged"/>
+                            
+                            <Button Content="Save Settings" 
+                                    Style="{StaticResource ActionButtonStyle}"
+                                    Click="SaveSettingsButton_Click"
+                                    Width="150"
+                                    HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- About Section -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="15"
+                        Margin="0,0,0,15">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="About" 
+                                   Foreground="{StaticResource AccentBrush}" 
+                                   FontSize="18" 
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,15"/>
+
+                        <StackPanel Grid.Row="1">
+                            <TextBlock Text="GeoM Spoofer" 
+                                       Foreground="{StaticResource TextBrush}" 
+                                       FontSize="16" 
+                                       FontWeight="SemiBold"/>
+                            
+                            <TextBlock Text="{Binding Source={x:Static Application.Current}, Path=AppVersion, StringFormat=Version: {0}}" 
+                                       Foreground="{StaticResource TextBrush}" 
+                                       Margin="0,5,0,10"/>
+                            
+                            <TextBlock Text="© 2023 GeoM Technologies. All rights reserved." 
+                                       Foreground="{StaticResource SecondaryTextBrush}" 
+                                       Margin="0,0,0,10"/>
+                            
+                            <TextBlock TextWrapping="Wrap" 
+                                       Foreground="{StaticResource SecondaryTextBrush}" 
+                                       Margin="0,0,0,10">
+                                <Run Text="GeoM Spoofer is a powerful system identifier spoofing tool designed to protect your privacy."/>
+                            </TextBlock>
+                            
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <Button Content="Website" 
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Click="WebsiteButton_Click"
+                                        Width="100"
+                                        Margin="0,0,10,0"/>
+                                
+                                <Button Content="Support" 
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Click="SupportButton_Click"
+                                        Width="100"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
